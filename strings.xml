@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Amar Voice AI</string>
+    <string name="accessibility_service_desc">যেকোনো অ্যাপের মেসেজ বা সার্চ বক্সে সরাসরি আপনার ভয়েস টেক্সট বসানোর জন্য এই পারমিশনটি প্রয়োজন।</string>
+    <string name="bg_notification_title">Amar Voice AI ব্যাকগ্রাউন্ডে চালু আছে</string>
+    <string name="bg_notification_text">অ্যাপসটি বন্ধ করে দেওয়ার পরেও এটি সবসময় সক্রিয় থাকবে, যাতে যেকোনো অ্যাপে আপনি যেকোনো সময় আপনার ভয়েস AI সহজেই ব্যবহার করতে পারেন।</string>
+    <string name="bg_consent_title">ব্যাকগ্রাউন্ড রান অনুমতি</string>
+    <string name="bg_consent_message">এটি অন করলে ব্যাকগ্রাউন্ডে আপনার অ্যাপসটি সবসময় চলতে থাকবে — শুধুমাত্র আপনার ভয়েস AI সবসময় ব্যবহার করানোর জন্য।
+
+অ্যাপসটি পুরোপুরি ক্লোজ করে দেওয়ার পরেও আপনার ভাসমান আইকনটি সবসময় ওপেন থাকবে, যাতে যেকোনো অ্যাপে আপনি যেকোনো সময় কথা বলে সরাসরি লিখতে পারেন।</string>
+</resources>
