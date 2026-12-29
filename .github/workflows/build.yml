@@ -1,0 +1,44 @@
+name: Build AmarVoiceAI APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip AmarVoiceAI_0.3
+        run: |
+          unzip -o AmarVoiceAI_0.3.zip -d project_src
+          DIR=$(find project_src -name "settings.gradle.kts" -printf '%h\n' | head -n 1)
+          echo "PROJECT_DIR=$DIR" >> $GITHUB_ENV
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: |
+          cd "$PROJECT_DIR"
+          gradle assembleDebug --stacktrace
+
+      - name: Upload AmarVoiceAI_0.3 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmarVoiceAI_0.3
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
